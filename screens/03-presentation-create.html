@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZA Document Generator - Create Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #417690;
+            color: white;
+            padding: 0;
+            border-bottom: 3px solid #2e5369;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+        .site-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .nav {
+            display: flex;
+            gap: 0;
+            margin: 0;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.1);
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+        .nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .nav a.active {
+            background: rgba(255,255,255,0.25);
+            font-weight: 600;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: calc(100vh - 160px);
+        }
+        .footer {
+            background: #f9f9f9;
+            border-top: 1px solid #ddd;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: normal;
+            color: #333;
+        }
+        .form-section {
+            background: #f9f9f9;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+        .form-section h2 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            font-size: 13px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .building-block-list {
+            list-style: none;
+        }
+        .building-block-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            background: white;
+        }
+        .building-block-item:hover {
+            background: #f9f9f9;
+        }
+        .building-block-item label {
+            display: flex;
+            align-items: start;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        .building-block-item input[type="checkbox"] {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        .building-block-info {
+            flex: 1;
+        }
+        .building-block-title {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+        .building-block-description {
+            font-size: 12px;
+            color: #666;
+        }
+        .building-block-meta {
+            font-size: 12px;
+            color: #999;
+            margin-left: auto;
+            padding-left: 20px;
+            white-space: nowrap;
+        }
+        .btn {
+            background: #417690;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        .btn:hover {
+            background: #205067;
+        }
+        .btn-secondary {
+            background: #aaa;
+        }
+        .btn-secondary:hover {
+            background: #888;
+        }
+        .actions {
+            margin-top: 20px;
+        }
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="site-title">GZA Document Generator</div>
+            <nav class="nav">
+                <a href="01-building-block-list.html">Building-blocks</a>
+                <a href="05-presentation-list.html" class="active">Presentations</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Create Presentation</h1>
+
+        <form>
+        <div class="form-section">
+            <h2>Presentation Details</h2>
+
+            <div class="form-group">
+                <label for="title">Title *</label>
+                <input type="text" id="title" name="title" value="AI Startup Investor Deck - Greater Zurich Area" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description">Comprehensive investor deck for AI/ML startups considering expansion to the Greater Zurich Area. Highlights talent pool, research ecosystem, and regulatory environment.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="target_audience">Target Audience *</label>
+                <input type="text" id="target_audience" name="target_audience" value="AI startup founders, venture capitalists, tech investors" required>
+                <div class="help-text">This information will be used to contextualize AI-generated content</div>
+            </div>
+
+            <div class="form-group">
+                <label for="context_documents">Context Documents (Optional)</label>
+                <div style="border: 2px dashed #ccc; padding: 20px; text-align: center; background: white; margin-bottom: 10px;">
+                    <div style="font-size: 24px; margin-bottom: 8px;">📄</div>
+                    <div style="font-size: 13px; margin-bottom: 5px;">Drop files here or click to browse</div>
+                    <div style="font-size: 12px; color: #666;">Upload company profiles, market data, or additional context (PDF, DOCX, TXT)</div>
+                    <div style="margin-top: 15px;">
+                        <div style="background: #e3f2fd; border: 1px solid #90caf9; padding: 6px 10px; border-radius: 3px; font-size: 12px; color: #1976d2; display: inline-flex; align-items: center; gap: 8px; margin: 3px;">
+                            📎 company_profile.pdf
+                            <span style="cursor: pointer; font-weight: bold;">×</span>
+                        </div>
+                        <div style="background: #e3f2fd; border: 1px solid #90caf9; padding: 6px 10px; border-radius: 3px; font-size: 12px; color: #1976d2; display: inline-flex; align-items: center; gap: 8px; margin: 3px;">
+                            📎 market_data_2024.docx
+                            <span style="cursor: pointer; font-weight: bold;">×</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="help-text">These documents will be used as additional context for AI-generated content, complementing the building-block reference materials.</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Select Building-blocks</h2>
+            <div class="help-text" style="margin-bottom: 15px;">Choose the content modules to include in your presentation</div>
+
+            <ul class="building-block-list">
+                <!-- Business & Economic Environment -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="1" checked>
+                        <div class="building-block-info">
+                            <div class="building-block-title">Macroeconomic Indicators</div>
+                            <div class="building-block-description">GDP, growth rate, unemployment, inflation</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 6 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="2">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Global Competitiveness Rankings</div>
+                            <div class="building-block-description">WEF, IMD rankings and positioning</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 4 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="3" checked>
+                        <div class="building-block-info">
+                            <div class="building-block-title">Innovation Landscape</div>
+                            <div class="building-block-description">R&D intensity, patent filings, startup density</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 8 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="4">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Key Clusters & Ecosystems</div>
+                            <div class="building-block-description">AI, Life Sciences, Robotics, Finance clusters</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 10 placeholders</div>
+                    </label>
+                </li>
+
+                <!-- Market Access & Strategic Location -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="5">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Central European Location</div>
+                            <div class="building-block-description">Geographic position and reach to major EU cities</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 5 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="6">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Transport Infrastructure</div>
+                            <div class="building-block-description">Zurich airport, rail, road, logistics hubs</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 6 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="7">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Digital Infrastructure</div>
+                            <div class="building-block-description">Broadband, 5G, data centers</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 4 placeholders</div>
+                    </label>
+                </li>
+
+                <!-- Company Setup & Regulatory -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="8" checked>
+                        <div class="building-block-info">
+                            <div class="building-block-title">Legal Entity Types</div>
+                            <div class="building-block-description">AG, GmbH, branch office, representative office</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 7 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="9">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Incorporation Steps & Timeline</div>
+                            <div class="building-block-description">How long it takes, required documents</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 8 placeholders</div>
+                    </label>
+                </li>
+
+                <!-- Tax & Financial Framework -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="10">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Corporate Income Tax Rates</div>
+                            <div class="building-block-description">Federal, cantonal, municipal tax rates</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 6 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="11">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Tax Incentives & Credits</div>
+                            <div class="building-block-description">R&D, innovation support</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 5 placeholders</div>
+                    </label>
+                </li>
+
+                <!-- Labor Market & Employment -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="12">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Labor Laws Overview</div>
+                            <div class="building-block-description">Contracts, termination, probation</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 6 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="13">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Hiring Costs</div>
+                            <div class="building-block-description">Average salaries, benefits, social security</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 5 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="14">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Work Permits & Visas</div>
+                            <div class="building-block-description">EU/EFTA vs. non-EU nationals</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 7 placeholders</div>
+                    </label>
+                </li>
+
+                <!-- Talent & Education -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="15" checked>
+                        <div class="building-block-info">
+                            <div class="building-block-title">Universities of Excellence</div>
+                            <div class="building-block-description">ETH Zurich, University of Zurich, EPFL</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 8 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="16">
+                        <div class="building-block-info">
+                            <div class="building-block-title">STEM Talent Pipeline</div>
+                            <div class="building-block-description">Graduates per year, global ranking comparisons</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 6 placeholders</div>
+                    </label>
+                </li>
+
+                <!-- Industry-Specific -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="17" checked>
+                        <div class="building-block-info">
+                            <div class="building-block-title">AI & Data Science</div>
+                            <div class="building-block-description">Research centers, ETH labs, startups, corporate R&D</div>
+                        </div>
+                        <div class="building-block-meta">4 slides, 12 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="18">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Robotics & Advanced Manufacturing</div>
+                            <div class="building-block-description">Automation hubs, testbeds, pilot factories</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 9 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="19">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Life Sciences & MedTech</div>
+                            <div class="building-block-description">Basel pharma, Zurich hospitals, clinical trials</div>
+                        </div>
+                        <div class="building-block-meta">4 slides, 11 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="20">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Fintech & Blockchain</div>
+                            <div class="building-block-description">Crypto Valley Zug, banking innovation, sandbox</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 8 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="21">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Foodtech & Agritech</div>
+                            <div class="building-block-description">Alternative proteins, sustainable food, supply chain</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 7 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="22">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Cleantech & Sustainability</div>
+                            <div class="building-block-description">Energy innovation, green building, circular economy</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 8 placeholders</div>
+                    </label>
+                </li>
+
+                <!-- Quality of Life -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="23">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Global Livability Rankings</div>
+                            <div class="building-block-description">Mercer, Monocle rankings</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 4 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="24">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Safety & Healthcare System</div>
+                            <div class="building-block-description">Rankings, universal coverage</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 5 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="25">
+                        <div class="building-block-info">
+                            <div class="building-block-title">International Schools & Expat Support</div>
+                            <div class="building-block-description">Education options for families</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 6 placeholders</div>
+                    </label>
+                </li>
+
+                <!-- Success Stories -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="26">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Multinational Companies in GZA</div>
+                            <div class="building-block-description">Google, Microsoft, ABB, Roche examples</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 10 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="27">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Startup Success Stories</div>
+                            <div class="building-block-description">Scale-ups, unicorns, spinoffs</div>
+                        </div>
+                        <div class="building-block-meta">3 slides, 12 placeholders</div>
+                    </label>
+                </li>
+
+                <!-- Support & Next Steps -->
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="28" checked>
+                        <div class="building-block-info">
+                            <div class="building-block-title">GZA Services & Support</div>
+                            <div class="building-block-description">Advisory, matchmaking, soft-landing support</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 5 placeholders</div>
+                    </label>
+                </li>
+                <li class="building-block-item">
+                    <label>
+                        <input type="checkbox" name="building_blocks" value="29">
+                        <div class="building-block-info">
+                            <div class="building-block-title">Expansion Roadmap</div>
+                            <div class="building-block-description">From first contact to scaling</div>
+                        </div>
+                        <div class="building-block-meta">2 slides, 6 placeholders</div>
+                    </label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Continue to Fill Placeholders</button>
+            <a href="05-presentation-list.html" class="btn btn-secondary">Cancel</a>
+        </div>
+        </form>
+    </div>
+
+    <div class="footer">
+        GZA Document Generator MVP - © 2024
+    </div>
+</body>
+</html>

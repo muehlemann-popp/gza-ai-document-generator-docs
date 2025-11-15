@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZA Document Generator - Fill Placeholders</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #417690;
+            color: white;
+            padding: 0;
+            border-bottom: 3px solid #2e5369;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+        .site-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .nav {
+            display: flex;
+            gap: 0;
+            margin: 0;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.1);
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+        .nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .nav a.active {
+            background: rgba(255,255,255,0.25);
+            font-weight: 600;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: calc(100vh - 160px);
+        }
+        .footer {
+            background: #f9f9f9;
+            border-top: 1px solid #ddd;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: normal;
+            color: #333;
+        }
+        .info-box {
+            background: #d9edf7;
+            border: 1px solid #bce8f1;
+            padding: 12px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .form-section {
+            background: #f9f9f9;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+        .form-section h2 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .placeholder-name {
+            font-family: 'Courier New', monospace;
+            color: #c7254e;
+            background: #f9f2f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            font-size: 13px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .ai-note {
+            background: #f3e5f5;
+            border: 1px solid #ce93d8;
+            padding: 8px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+        }
+        .btn {
+            background: #417690;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        .btn:hover {
+            background: #205067;
+        }
+        .btn-secondary {
+            background: #aaa;
+        }
+        .btn-secondary:hover {
+            background: #888;
+        }
+        .actions {
+            margin-top: 20px;
+        }
+        .summary {
+            background: #fcf8e3;
+            border: 1px solid #faebcc;
+            padding: 12px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="site-title">GZA Document Generator</div>
+            <nav class="nav">
+                <a href="01-building-block-list.html">Building-blocks</a>
+                <a href="05-presentation-list.html" class="active">Presentations</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Fill Placeholders</h1>
+
+        <div class="info-box">
+        <strong>Note:</strong> Only manual placeholders require your input. AI-generated placeholders will be filled automatically when the presentation is generated.
+    </div>
+
+    <div class="summary">
+        <strong>Summary:</strong> 4 manual inputs required (for contextualization), 58 AI-generated placeholders with generic content
+    </div>
+
+    <form>
+        <div class="form-section">
+            <h2>Economic Overview</h2>
+
+            <div class="form-group">
+                <label><span class="placeholder-name">{{year}}</span></label>
+                <input type="text" name="year" value="2024">
+                <div class="help-text">Year for economic data and statistics</div>
+            </div>
+
+            <div class="form-group">
+                <label><span class="placeholder-name">{{comparison_countries}}</span></label>
+                <input type="text" name="comparison_countries" value="Germany, UK, Singapore, USA">
+                <div class="help-text">Countries to compare Switzerland's economy with</div>
+            </div>
+
+            <div class="ai-note">
+                AI will generate: {{gdp_growth}}, {{innovation_ranking}}, and 4 other placeholders
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>AI & Data Science Hub</h2>
+
+            <div class="form-group">
+                <label><span class="placeholder-name">{{target_industry}}</span></label>
+                <input type="text" name="target_industry" value="AI/Machine Learning">
+                <div class="help-text">Industry focus for this presentation</div>
+            </div>
+
+            <div class="form-group">
+                <label><span class="placeholder-name">{{company_profile}}</span></label>
+                <input type="text" name="company_profile" value="Early-stage AI startup, 50-100 employees, Series A funded">
+                <div class="help-text">Brief company profile to contextualize content</div>
+            </div>
+
+            <div class="ai-note">
+                AI will generate generic content: {{eth_ai_labs}}, {{ai_research_centers}}, {{ai_startups_overview}}, and 9 other placeholders
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Talent & Universities</h2>
+
+            <div class="ai-note">
+                All placeholders in this Building-block are AI-generated with generic content (no manual input needed)
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Company Incorporation Guide</h2>
+
+            <div class="ai-note">
+                All placeholders in this Building-block are AI-generated with generic content (no manual input needed)
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>GZA Support Services</h2>
+            <div class="ai-note">
+                All 5 placeholders in this Building-block are AI-generated (no manual input needed)
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Innovation Clusters</h2>
+            <div class="ai-note">
+                All 14 placeholders in this Building-block are AI-generated (no manual input needed)
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Generate Presentation</button>
+            <a href="03-presentation-create.html" class="btn btn-secondary">Back</a>
+            <a href="05-presentation-list.html" class="btn btn-secondary">Cancel</a>
+        </div>
+        </form>
+    </div>
+
+    <div class="footer">
+        GZA Document Generator MVP - © 2024
+    </div>
+</body>
+</html>

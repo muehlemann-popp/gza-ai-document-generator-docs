@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZA Document Generator - Baustein Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #0066cc;
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .filter-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+        }
+        .filter-tab.active {
+            color: #0066cc;
+            font-weight: 600;
+        }
+        .filter-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #0066cc;
+        }
+        .baustein-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+        .baustein-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .baustein-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .baustein-header {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .baustein-icon {
+            width: 48px;
+            height: 48px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .baustein-info {
+            flex: 1;
+        }
+        .baustein-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .baustein-category {
+            font-size: 12px;
+            color: #666;
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .baustein-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .baustein-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #999;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .placeholder-count {
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧩 GZA Document Generator</h1>
+        <p>Baustein Library - Modular PowerPoint Content Blocks</p>
+    </div>
+
+    <div class="container">
+        <div class="actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search Bausteine...">
+            </div>
+            <button class="btn-primary">+ Create New Baustein</button>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active">All (12)</button>
+            <button class="filter-tab">Business & Economic (3)</button>
+            <button class="filter-tab">Market Access (2)</button>
+            <button class="filter-tab">Company Setup (2)</button>
+            <button class="filter-tab">Tax & Financial (1)</button>
+            <button class="filter-tab">Talent & Education (2)</button>
+            <button class="filter-tab">Quality of Life (2)</button>
+        </div>
+
+        <div class="baustein-grid">
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">📊</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Economic Overview</div>
+                        <span class="baustein-category">Business & Economic Environment</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Comprehensive overview of Switzerland's economic landscape, including GDP, growth rates, innovation metrics, and global competitiveness rankings.
+                </div>
+                <div class="baustein-meta">
+                    <span>5 slides</span>
+                    <span class="placeholder-count">8 placeholders</span>
+                    <span>Updated 2 days ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🚀</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">AI & Data Science Hub</div>
+                        <span class="baustein-category">Industry-Specific Value Propositions</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Showcases GZA's AI ecosystem, including ETH labs, research centers, startup landscape, and corporate R&D activities in artificial intelligence.
+                </div>
+                <div class="baustein-meta">
+                    <span>4 slides</span>
+                    <span class="placeholder-count">12 placeholders</span>
+                    <span>Updated 1 week ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🏢</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Company Incorporation Guide</div>
+                        <span class="baustein-category">Company Setup & Regulatory Framework</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Step-by-step guide for incorporating a company in Switzerland, covering legal entity types, timeline, required documents, and banking setup.
+                </div>
+                <div class="baustein-meta">
+                    <span>6 slides</span>
+                    <span class="placeholder-count">10 placeholders</span>
+                    <span>Updated 3 days ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🎓</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Talent & Universities</div>
+                        <span class="baustein-category">Talent & Education System</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Overview of ETH Zurich, University of Zurich, and other institutions. Includes STEM pipeline, international talent pool, and collaboration opportunities.
+                </div>
+                <div class="baustein-meta">
+                    <span>5 slides</span>
+                    <span class="placeholder-count">15 placeholders</span>
+                    <span>Updated 5 days ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">✈️</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Strategic Location</div>
+                        <span class="baustein-category">Market Access & Strategic Location</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Central European position, transport infrastructure, Zurich airport connectivity, and access to EU/EMEA markets.
+                </div>
+                <div class="baustein-meta">
+                    <span>3 slides</span>
+                    <span class="placeholder-count">6 placeholders</span>
+                    <span>Updated 1 week ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">💰</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Tax Framework</div>
+                        <span class="baustein-category">Tax & Financial Framework</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Corporate and personal income tax rates, R&D incentives, double taxation treaties, and comparison with EU/US tax systems.
+                </div>
+                <div class="baustein-meta">
+                    <span>4 slides</span>
+                    <span class="placeholder-count">9 placeholders</span>
+                    <span>Updated 4 days ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🏔️</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Quality of Life</div>
+                        <span class="baustein-category">Quality of Life</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Global livability rankings, safety, healthcare, international schools, cultural activities, and work-life balance in Greater Zurich.
+                </div>
+                <div class="baustein-meta">
+                    <span>5 slides</span>
+                    <span class="placeholder-count">7 placeholders</span>
+                    <span>Updated 6 days ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🧬</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Life Sciences & MedTech</div>
+                        <span class="baustein-category">Industry-Specific Value Propositions</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Basel pharma cluster, Zurich hospitals, clinical trial ecosystem, and MedTech innovation landscape in the region.
+                </div>
+                <div class="baustein-meta">
+                    <span>4 slides</span>
+                    <span class="placeholder-count">11 placeholders</span>
+                    <span>Updated 1 week ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🏆</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Success Stories</div>
+                        <span class="baustein-category">Success Stories & Case Studies</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Showcases multinationals, startup unicorns, and scale-ups that have successfully established operations in the Greater Zurich Area.
+                </div>
+                <div class="baustein-meta">
+                    <span>6 slides</span>
+                    <span class="placeholder-count">20 placeholders</span>
+                    <span>Updated 2 days ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">👥</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Labor Market Overview</div>
+                        <span class="baustein-category">Labor Market & Employment</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Labor laws, hiring costs, work permits, multilingual workforce availability, and employment regulations in Switzerland.
+                </div>
+                <div class="baustein-meta">
+                    <span>4 slides</span>
+                    <span class="placeholder-count">8 placeholders</span>
+                    <span>Updated 3 days ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🤝</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">GZA Support Services</div>
+                        <span class="baustein-category">Support & Next Steps</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Overview of GZA's advisory services, matchmaking, soft-landing support, and expansion roadmap from first contact to scaling.
+                </div>
+                <div class="baustein-meta">
+                    <span>3 slides</span>
+                    <span class="placeholder-count">5 placeholders</span>
+                    <span>Updated 1 day ago</span>
+                </div>
+            </div>
+
+            <div class="baustein-card">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🔬</div>
+                    <div class="baustein-info">
+                        <div class="baustein-title">Innovation Clusters</div>
+                        <span class="baustein-category">Business & Economic Environment</span>
+                    </div>
+                </div>
+                <div class="baustein-description">
+                    Key innovation clusters in GZA including robotics, fintech, cleantech, and foodtech with ecosystem overviews and collaboration opportunities.
+                </div>
+                <div class="baustein-meta">
+                    <span>5 slides</span>
+                    <span class="placeholder-count">14 placeholders</span>
+                    <span>Updated 4 days ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

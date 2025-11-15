@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZA Document Generator - Add Building-block</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #417690;
+            color: white;
+            padding: 0;
+            border-bottom: 3px solid #2e5369;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+        .site-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .nav {
+            display: flex;
+            gap: 0;
+            margin: 0;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.1);
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+        .nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .nav a.active {
+            background: rgba(255,255,255,0.25);
+            font-weight: 600;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: calc(100vh - 160px);
+        }
+        .footer {
+            background: #f9f9f9;
+            border-top: 1px solid #ddd;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: normal;
+            color: #333;
+        }
+        .form-section {
+            background: #f9f9f9;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+        .form-section h2 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 8px;
+            font-size: 13px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .file-upload {
+            padding: 8px;
+            border: 1px solid #ccc;
+            background: white;
+        }
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+        }
+        th {
+            background: #f2f2f2;
+            text-align: left;
+            padding: 8px;
+            font-weight: 600;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+        .placeholder-name {
+            font-family: 'Courier New', monospace;
+            color: #c7254e;
+            background: #f9f2f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .btn {
+            background: #417690;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        .btn:hover {
+            background: #205067;
+        }
+        .btn-secondary {
+            background: #aaa;
+        }
+        .btn-secondary:hover {
+            background: #888;
+        }
+        .actions {
+            margin-top: 20px;
+        }
+        .info-note {
+            background: #d9edf7;
+            border: 1px solid #bce8f1;
+            padding: 10px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="site-title">GZA Document Generator</div>
+            <nav class="nav">
+                <a href="01-building-block-list.html" class="active">Building-blocks</a>
+                <a href="05-presentation-list.html">Presentations</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Add Building-block</h1>
+
+        <form>
+        <div class="form-section">
+            <h2>Basic Information</h2>
+
+            <div class="form-group">
+                <label for="title">Title *</label>
+                <input type="text" id="title" name="title" value="Fintech & Blockchain Ecosystem" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description">Overview of Crypto Valley Zug, banking innovation, regulatory sandbox, and blockchain startups in the Greater Zurich Area.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="pptx_file">PowerPoint File *</label>
+                <input type="file" id="pptx_file" name="pptx_file" accept=".pptx" class="file-upload" required>
+                <div class="help-text">Upload a .pptx file containing your slides with placeholders marked as {{placeholder_name}}</div>
+            </div>
+
+            <div class="form-group">
+                <label for="reference_files">Reference Documents (optional)</label>
+                <input type="file" id="reference_files" name="reference_files" multiple class="file-upload">
+                <div class="help-text">Upload PDF, Word, or text files for AI context (used for vector search)</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Detected Placeholders</h2>
+            <div class="info-note">
+                The following placeholders were detected in your PowerPoint file. Configure how each should be filled.
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Placeholder</th>
+                        <th>Type</th>
+                        <th>AI Prompt (if AI-generated)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="placeholder-name">{{crypto_valley_location}}</span></td>
+                        <td>
+                            <select>
+                                <option value="manual">Manual Input</option>
+                                <option value="ai" selected>AI Generated</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" value="Where is Crypto Valley located in Switzerland?" style="width: 100%;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="placeholder-name">{{number_of_blockchain_companies}}</span></td>
+                        <td>
+                            <select>
+                                <option value="manual">Manual Input</option>
+                                <option value="ai" selected>AI Generated</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" value="Current number of blockchain companies in Crypto Valley Switzerland" style="width: 100%;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="placeholder-name">{{crypto_valley_market_value}}</span></td>
+                        <td>
+                            <select>
+                                <option value="manual">Manual Input</option>
+                                <option value="ai" selected>AI Generated</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" value="Total market valuation of Crypto Valley (format as dollar amount)" style="width: 100%;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="placeholder-name">{{banking_innovation_overview}}</span></td>
+                        <td>
+                            <select>
+                                <option value="manual">Manual Input</option>
+                                <option value="ai" selected>AI Generated</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" value="Overview of banking innovation landscape in GZA (2-3 paragraphs, generic)" style="width: 100%;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="placeholder-name">{{regulatory_sandbox}}</span></td>
+                        <td>
+                            <select>
+                                <option value="manual">Manual Input</option>
+                                <option value="ai" selected>AI Generated</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" value="Explain Swiss fintech regulatory sandbox (2-3 sentences)" style="width: 100%;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="placeholder-name">{{major_fintech_companies}}</span></td>
+                        <td>
+                            <select>
+                                <option value="manual">Manual Input</option>
+                                <option value="ai" selected>AI Generated</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" value="List major fintech companies headquartered in GZA (5-7 examples)" style="width: 100%;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="placeholder-name">{{recent_funding_rounds}}</span></td>
+                        <td>
+                            <select>
+                                <option value="manual">Manual Input</option>
+                                <option value="ai" selected>AI Generated</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" value="Recent fintech funding rounds in Switzerland (3-4 examples from last 12 months)" style="width: 100%;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="placeholder-name">{{fintech_unicorns}}</span></td>
+                        <td>
+                            <select>
+                                <option value="manual">Manual Input</option>
+                                <option value="ai" selected>AI Generated</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" value="Fintech/blockchain unicorns based in Switzerland" style="width: 100%;">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Save</button>
+            <a href="01-building-block-list.html" class="btn btn-secondary">Cancel</a>
+        </div>
+        </form>
+    </div>
+
+    <div class="footer">
+        GZA Document Generator MVP - © 2024
+    </div>
+</body>
+</html>

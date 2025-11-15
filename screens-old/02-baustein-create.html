@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZA Document Generator - Create Baustein</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #0066cc;
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: 400px 1fr 450px;
+            gap: 30px;
+            height: calc(100vh - 160px);
+        }
+        .panel {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+        .panel-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #555;
+        }
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .upload-zone {
+            border: 2px dashed #0066cc;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            background: #f8fbff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .upload-zone:hover {
+            background: #e3f2fd;
+        }
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        .upload-text {
+            font-size: 14px;
+            color: #666;
+        }
+        .upload-text strong {
+            color: #0066cc;
+        }
+        .file-uploaded {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+        .file-uploaded .icon {
+            font-size: 24px;
+        }
+        .file-info {
+            flex: 1;
+        }
+        .file-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .file-size {
+            font-size: 12px;
+            color: #666;
+        }
+        .preview-area {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+        .preview-slides {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            padding: 20px;
+        }
+        .slide-preview {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .slide-number {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+        }
+        .slide-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .placeholder-list {
+            margin-top: 20px;
+        }
+        .placeholder-item {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .placeholder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .placeholder-name {
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            color: #0066cc;
+        }
+        .type-badge {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .type-badge.manual {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        .type-badge.ai {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        .prompt-box {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+        .reference-files {
+            margin-top: 16px;
+        }
+        .reference-file {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+            flex: 1;
+        }
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #0066cc;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧩 GZA Document Generator</h1>
+        <p>Create New Baustein - Define Modular Content Block</p>
+    </div>
+
+    <div class="container">
+        <div class="layout">
+            <!-- Left Panel: Metadata -->
+            <div class="panel">
+                <div class="panel-title">📋 Baustein Metadata</div>
+
+                <div class="form-group">
+                    <label class="form-label">Title *</label>
+                    <input type="text" class="form-input" value="Fintech & Blockchain Ecosystem" placeholder="Enter Baustein title">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Category *</label>
+                    <select class="form-select">
+                        <option>Select a category...</option>
+                        <option>Business & Economic Environment</option>
+                        <option>Market Access & Strategic Location</option>
+                        <option>Company Setup & Regulatory Framework</option>
+                        <option>Tax & Financial Framework</option>
+                        <option>Labor Market & Employment</option>
+                        <option>Talent & Education System</option>
+                        <option selected>Industry-Specific Value Propositions</option>
+                        <option>Quality of Life</option>
+                        <option>Success Stories & Case Studies</option>
+                        <option>Support & Next Steps</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-textarea" placeholder="Describe this Baustein...">Overview of Crypto Valley Zug, banking innovation, regulatory sandbox, and blockchain startups in the Greater Zurich Area.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Upload PowerPoint File *</label>
+                    <div class="file-uploaded">
+                        <div class="icon">📄</div>
+                        <div class="file-info">
+                            <div class="file-name">fintech-blockchain.pptx</div>
+                            <div class="file-size">2.4 MB • 4 slides</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group reference-files">
+                    <label class="form-label">Reference Documents (Optional)</label>
+                    <div class="info-box">
+                        Upload PDFs, Word docs, or text files for AI context. These will be used for vector search when generating content.
+                    </div>
+                    <div class="reference-file">
+                        📑 swiss-fintech-report-2024.pdf
+                    </div>
+                    <div class="reference-file">
+                        📑 blockchain-regulations.pdf
+                    </div>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 8px;">+ Add Reference File</button>
+                </div>
+            </div>
+
+            <!-- Center Panel: Preview -->
+            <div class="panel">
+                <div class="panel-title">👁️ Slide Preview</div>
+                <div class="preview-slides">
+                    <div class="slide-preview">
+                        <div class="slide-header">
+                            <span class="slide-number">SLIDE 1</span>
+                            <span style="font-size: 12px; color: #999;">Title slide</span>
+                        </div>
+                        <div class="slide-content">
+                            <strong>Fintech & Blockchain Ecosystem</strong><br>
+                            The Greater Zurich Area's Leading Financial Innovation Hub
+                        </div>
+                    </div>
+
+                    <div class="slide-preview">
+                        <div class="slide-header">
+                            <span class="slide-number">SLIDE 2</span>
+                            <span style="font-size: 12px; color: #999;">3 placeholders detected</span>
+                        </div>
+                        <div class="slide-content">
+                            <strong>Crypto Valley: Switzerland's Blockchain Hub</strong><br><br>
+                            • Located in <code>{{location}}</code><br>
+                            • Over <code>{{number_of_companies}}</code> blockchain companies<br>
+                            • Market valuation: <code>{{market_value}}</code><br>
+                            • Home to leading projects like Ethereum Foundation
+                        </div>
+                    </div>
+
+                    <div class="slide-preview">
+                        <div class="slide-header">
+                            <span class="slide-number">SLIDE 3</span>
+                            <span style="font-size: 12px; color: #999;">2 placeholders detected</span>
+                        </div>
+                        <div class="slide-content">
+                            <strong>Banking Innovation & Regulatory Environment</strong><br><br>
+                            <code>{{banking_innovation_overview}}</code><br><br>
+                            <strong>Regulatory Sandbox:</strong><br>
+                            <code>{{regulatory_sandbox_description}}</code>
+                        </div>
+                    </div>
+
+                    <div class="slide-preview">
+                        <div class="slide-header">
+                            <span class="slide-number">SLIDE 4</span>
+                            <span style="font-size: 12px; color: #999;">3 placeholders detected</span>
+                        </div>
+                        <div class="slide-content">
+                            <strong>Key Players & Success Stories</strong><br><br>
+                            <code>{{major_fintech_companies}}</code><br><br>
+                            <strong>Recent Funding Rounds:</strong><br>
+                            <code>{{recent_investments}}</code><br><br>
+                            <strong>Notable Unicorns:</strong><br>
+                            <code>{{unicorn_companies}}</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Placeholder Configuration -->
+            <div class="panel">
+                <div class="panel-title">⚙️ Placeholder Configuration</div>
+                <div class="info-box">
+                    Configure how each placeholder should be filled. Choose "Manual" for user input or "AI" for automatic generation.
+                </div>
+
+                <div class="placeholder-list">
+                    <div class="placeholder-item">
+                        <div class="placeholder-header">
+                            <span class="placeholder-name">{{location}}</span>
+                            <span class="type-badge manual">MANUAL</span>
+                        </div>
+                        <div style="font-size: 12px; color: #666;">User will provide this value when creating a presentation</div>
+                    </div>
+
+                    <div class="placeholder-item">
+                        <div class="placeholder-header">
+                            <span class="placeholder-name">{{number_of_companies}}</span>
+                            <span class="type-badge ai">AI GENERATED</span>
+                        </div>
+                        <div class="prompt-box">
+                            <strong style="font-size: 11px; color: #999;">AI PROMPT:</strong><br>
+                            Find the current number of blockchain and cryptocurrency companies operating in the Crypto Valley region of Switzerland. Provide the most recent figure available.
+                        </div>
+                    </div>
+
+                    <div class="placeholder-item">
+                        <div class="placeholder-header">
+                            <span class="placeholder-name">{{market_value}}</span>
+                            <span class="type-badge ai">AI GENERATED</span>
+                        </div>
+                        <div class="prompt-box">
+                            <strong style="font-size: 11px; color: #999;">AI PROMPT:</strong><br>
+                            What is the current total market valuation of blockchain companies in Switzerland's Crypto Valley? Format as a dollar amount (e.g., "$XX billion").
+                        </div>
+                    </div>
+
+                    <div class="placeholder-item">
+                        <div class="placeholder-header">
+                            <span class="placeholder-name">{{banking_innovation_overview}}</span>
+                            <span class="type-badge ai">AI GENERATED</span>
+                        </div>
+                        <div class="prompt-box">
+                            <strong style="font-size: 11px; color: #999;">AI PROMPT:</strong><br>
+                            Provide a 2-3 paragraph overview of banking innovation in Greater Zurich Area, focusing on digital banking, neobanks, and traditional banks' digital transformation. Target audience: {{target_audience}}
+                        </div>
+                    </div>
+
+                    <div class="placeholder-item">
+                        <div class="placeholder-header">
+                            <span class="placeholder-name">{{regulatory_sandbox_description}}</span>
+                            <span class="type-badge ai">AI GENERATED</span>
+                        </div>
+                        <div class="prompt-box">
+                            <strong style="font-size: 11px; color: #999;">AI PROMPT:</strong><br>
+                            Explain Switzerland's fintech regulatory sandbox, including eligibility criteria, benefits, and how it supports innovation. Keep it concise (2-3 sentences).
+                        </div>
+                    </div>
+
+                    <div class="placeholder-item">
+                        <div class="placeholder-header">
+                            <span class="placeholder-name">{{major_fintech_companies}}</span>
+                            <span class="type-badge ai">AI GENERATED</span>
+                        </div>
+                        <div class="prompt-box">
+                            <strong style="font-size: 11px; color: #999;">AI PROMPT:</strong><br>
+                            List 5-7 major fintech companies headquartered in the Greater Zurich Area with a brief one-line description of each.
+                        </div>
+                    </div>
+
+                    <div class="placeholder-item">
+                        <div class="placeholder-header">
+                            <span class="placeholder-name">{{recent_investments}}</span>
+                            <span class="type-badge ai">AI GENERATED</span>
+                        </div>
+                        <div class="prompt-box">
+                            <strong style="font-size: 11px; color: #999;">AI PROMPT:</strong><br>
+                            List 3-4 recent major funding rounds for fintech/blockchain companies in Switzerland (last 12 months), including company name, amount raised, and lead investors.
+                        </div>
+                    </div>
+
+                    <div class="placeholder-item">
+                        <div class="placeholder-header">
+                            <span class="placeholder-name">{{unicorn_companies}}</span>
+                            <span class="type-badge ai">AI GENERATED</span>
+                        </div>
+                        <div class="prompt-box">
+                            <strong style="font-size: 11px; color: #999;">AI PROMPT:</strong><br>
+                            Name fintech or blockchain unicorn companies (valued at $1B+) that are based in or have significant operations in Switzerland.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary">Cancel</button>
+                    <button class="btn btn-primary">💾 Save Baustein</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

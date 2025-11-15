@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZA Document Generator - Create Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #0066cc;
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        .wizard-steps {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .wizard-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .step-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .wizard-step.active .step-number {
+            background: #0066cc;
+            color: white;
+        }
+        .wizard-step.completed .step-number {
+            background: #4caf50;
+            color: white;
+        }
+        .step-label {
+            font-size: 14px;
+            color: #999;
+        }
+        .wizard-step.active .step-label {
+            color: #0066cc;
+            font-weight: 600;
+        }
+        .wizard-step.completed .step-label {
+            color: #4caf50;
+        }
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #555;
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .building-block-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .building-block-checkbox-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .building-block-checkbox-card:hover {
+            border-color: #0066cc;
+            box-shadow: 0 2px 8px rgba(0,102,204,0.1);
+        }
+        .building-block-checkbox-card.selected {
+            border-color: #0066cc;
+            background: #f8fbff;
+        }
+        .checkbox-wrapper {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+        }
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .building-block-info {
+            flex: 1;
+        }
+        .building-block-card-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .building-block-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .building-block-card-category {
+            font-size: 11px;
+            color: #666;
+            background: #f0f0f0;
+            padding: 3px 6px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .building-block-card-meta {
+            font-size: 12px;
+            color: #999;
+        }
+        .category-section {
+            margin-bottom: 30px;
+        }
+        .category-header {
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 16px;
+            padding: 8px 12px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .selected-count {
+            background: #0066cc;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            padding-top: 20px;
+        }
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧩 GZA Document Generator</h1>
+        <p>Create New Presentation - Build Custom PowerPoint</p>
+    </div>
+
+    <div class="container">
+        <div class="wizard-steps">
+            <div class="wizard-step completed">
+                <div class="step-number">1</div>
+                <div class="step-label">Presentation Info</div>
+            </div>
+            <div class="wizard-step active">
+                <div class="step-number">2</div>
+                <div class="step-label">Select Building-blocks</div>
+            </div>
+            <div class="wizard-step">
+                <div class="step-number">3</div>
+                <div class="step-label">Fill Placeholders</div>
+            </div>
+            <div class="wizard-step">
+                <div class="step-number">4</div>
+                <div class="step-label">Generate</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📋 Presentation Details</div>
+
+            <div class="form-group">
+                <label class="form-label">Presentation Title *</label>
+                <input type="text" class="form-input" value="AI Startup Investor Deck - Greater Zurich Area" placeholder="Enter presentation title">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-textarea" placeholder="Describe the purpose of this presentation...">Comprehensive investor deck for AI/ML startups considering expansion to the Greater Zurich Area. Highlights talent pool, research ecosystem, and regulatory environment.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Target Audience *</label>
+                <input type="text" class="form-input" value="AI startup founders, venture capitalists, tech investors" placeholder="Who is this presentation for?">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Context Documents (Optional)</label>
+                <div style="border: 2px dashed #ddd; border-radius: 6px; padding: 24px; text-align: center; background: #fafafa; cursor: pointer;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">📄</div>
+                    <div style="font-size: 14px; color: #666; margin-bottom: 4px;">Drop files here or click to browse</div>
+                    <div style="font-size: 12px; color: #999;">Upload company profiles, specific data, or additional context (PDF, DOCX, TXT)</div>
+                    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+                        <div style="background: #e3f2fd; border: 1px solid #90caf9; padding: 8px 12px; border-radius: 4px; font-size: 13px; color: #1976d2; display: inline-flex; align-items: center; gap: 8px;">
+                            📎 company_profile.pdf
+                            <span style="cursor: pointer; font-weight: bold;">×</span>
+                        </div>
+                        <div style="background: #e3f2fd; border: 1px solid #90caf9; padding: 8px 12px; border-radius: 4px; font-size: 13px; color: #1976d2; display: inline-flex; align-items: center; gap: 8px;">
+                            📎 market_data_2024.docx
+                            <span style="cursor: pointer; font-weight: bold;">×</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: #666; margin-top: 8px;">
+                    💡 These documents will be used as additional context for AI-generated content, complementing the building-block reference materials.
+                </div>
+            </div>
+
+            <div class="info-box">
+                ✓ Basic information saved. These details will be used to contextualize AI-generated content.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                🧱 Select Building-blocks
+                <span class="selected-count">6 selected</span>
+            </div>
+
+            <div class="category-section">
+                <div class="category-header">📊 Business & Economic Environment</div>
+                <div class="building-block-grid">
+                    <div class="building-block-checkbox-card selected">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" checked>
+                            <div class="building-block-info">
+                                <div class="building-block-card-icon">📊</div>
+                                <div class="building-block-card-title">Economic Overview</div>
+                                <div class="building-block-card-category">Business & Economic</div>
+                                <div class="building-block-card-meta">5 slides • 8 placeholders</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="building-block-checkbox-card selected">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" checked>
+                            <div class="building-block-info">
+                                <div class="building-block-card-icon">🔬</div>
+                                <div class="building-block-card-title">Innovation Clusters</div>
+                                <div class="building-block-card-category">Business & Economic</div>
+                                <div class="building-block-card-meta">5 slides • 14 placeholders</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-header">🚀 Industry-Specific Value Propositions</div>
+                <div class="building-block-grid">
+                    <div class="building-block-checkbox-card selected">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" checked>
+                            <div class="building-block-info">
+                                <div class="building-block-card-icon">🚀</div>
+                                <div class="building-block-card-title">AI & Data Science Hub</div>
+                                <div class="building-block-card-category">Industry-Specific</div>
+                                <div class="building-block-card-meta">4 slides • 12 placeholders</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="building-block-checkbox-card">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox">
+                            <div class="building-block-info">
+                                <div class="building-block-card-icon">🧬</div>
+                                <div class="building-block-card-title">Life Sciences & MedTech</div>
+                                <div class="building-block-card-category">Industry-Specific</div>
+                                <div class="building-block-card-meta">4 slides • 11 placeholders</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="building-block-checkbox-card">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox">
+                            <div class="building-block-info">
+                                <div class="building-block-card-icon">💰</div>
+                                <div class="building-block-card-title">Fintech & Blockchain</div>
+                                <div class="building-block-card-category">Industry-Specific</div>
+                                <div class="building-block-card-meta">4 slides • 8 placeholders</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-header">🎓 Talent & Education System</div>
+                <div class="building-block-grid">
+                    <div class="building-block-checkbox-card selected">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" checked>
+                            <div class="building-block-info">
+                                <div class="building-block-card-icon">🎓</div>
+                                <div class="building-block-card-title">Talent & Universities</div>
+                                <div class="building-block-card-category">Talent & Education</div>
+                                <div class="building-block-card-meta">5 slides • 15 placeholders</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-header">🏢 Company Setup & Regulatory Framework</div>
+                <div class="building-block-grid">
+                    <div class="building-block-checkbox-card selected">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" checked>
+                            <div class="building-block-info">
+                                <div class="building-block-card-icon">🏢</div>
+                                <div class="building-block-card-title">Company Incorporation Guide</div>
+                                <div class="building-block-card-category">Company Setup</div>
+                                <div class="building-block-card-meta">6 slides • 10 placeholders</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-header">🤝 Support & Next Steps</div>
+                <div class="building-block-grid">
+                    <div class="building-block-checkbox-card selected">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" class="checkbox" checked>
+                            <div class="building-block-info">
+                                <div class="building-block-card-icon">🤝</div>
+                                <div class="building-block-card-title">GZA Support Services</div>
+                                <div class="building-block-card-category">Support & Next Steps</div>
+                                <div class="building-block-card-meta">3 slides • 5 placeholders</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-secondary">← Back</button>
+            <button class="btn btn-primary">Next: Fill Placeholders →</button>
+        </div>
+    </div>
+</body>
+</html>

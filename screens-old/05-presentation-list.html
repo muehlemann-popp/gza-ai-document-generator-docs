@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZA Document Generator - Presentations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #0066cc;
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .filter-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+        }
+        .filter-tab.active {
+            color: #0066cc;
+            font-weight: 600;
+        }
+        .filter-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #0066cc;
+        }
+        .presentation-table {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead {
+            background: #f9f9f9;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        th {
+            text-align: left;
+            padding: 16px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tbody tr {
+            transition: background 0.2s;
+        }
+        tbody tr:hover {
+            background: #fafafa;
+        }
+        .presentation-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .presentation-desc {
+            font-size: 13px;
+            color: #666;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .status-generating {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-draft {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        .status-error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        .baustein-count {
+            font-size: 13px;
+            color: #666;
+        }
+        .date-info {
+            font-size: 13px;
+            color: #999;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-icon {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #666;
+        }
+        .btn-icon:hover {
+            background: #f0f0f0;
+            border-color: #999;
+        }
+        .btn-download {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-download:hover {
+            background: #45a049;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧩 GZA Document Generator</h1>
+        <p>My Presentations - Generated PowerPoint Documents</p>
+    </div>
+
+    <div class="container">
+        <div class="actions">
+            <div class="search-box">
+                <input type="text" placeholder="Search presentations...">
+            </div>
+            <button class="btn-primary">+ Create New Presentation</button>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active">All (8)</button>
+            <button class="filter-tab">Completed (6)</button>
+            <button class="filter-tab">Generating (1)</button>
+            <button class="filter-tab">Draft (1)</button>
+        </div>
+
+        <div class="presentation-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Presentation</th>
+                        <th>Status</th>
+                        <th>Bausteine</th>
+                        <th>Created</th>
+                        <th>Updated</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="presentation-title">AI Startup Investor Deck - Greater Zurich Area</div>
+                            <div class="presentation-desc">For AI startup founders and VCs considering GZA expansion</div>
+                        </td>
+                        <td><span class="status-badge status-generating">⏳ Generating</span></td>
+                        <td><span class="baustein-count">6 Bausteine</span></td>
+                        <td><span class="date-info">Today, 10:23</span></td>
+                        <td><span class="date-info">Today, 10:23</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-icon" title="Cancel">⏸️</button>
+                                <button class="btn-icon" title="View Details">👁️</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="presentation-title">Life Sciences Company Expansion Guide</div>
+                            <div class="presentation-desc">For biotech and medtech companies evaluating Swiss locations</div>
+                        </td>
+                        <td><span class="status-badge status-completed">✓ Completed</span></td>
+                        <td><span class="baustein-count">7 Bausteine</span></td>
+                        <td><span class="date-info">Oct 15, 2024</span></td>
+                        <td><span class="date-info">Oct 15, 2024</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-download">⬇️ Download</button>
+                                <button class="btn-icon" title="Edit">✏️</button>
+                                <button class="btn-icon" title="Duplicate">📋</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="presentation-title">Fintech Market Entry Overview</div>
+                            <div class="presentation-desc">Comprehensive guide for fintech companies entering Swiss market</div>
+                        </td>
+                        <td><span class="status-badge status-completed">✓ Completed</span></td>
+                        <td><span class="baustein-count">5 Bausteine</span></td>
+                        <td><span class="date-info">Oct 12, 2024</span></td>
+                        <td><span class="date-info">Oct 14, 2024</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-download">⬇️ Download</button>
+                                <button class="btn-icon" title="Edit">✏️</button>
+                                <button class="btn-icon" title="Duplicate">📋</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="presentation-title">General Business Location Overview</div>
+                            <div class="presentation-desc">Generic overview for first-time inquiries</div>
+                        </td>
+                        <td><span class="status-badge status-completed">✓ Completed</span></td>
+                        <td><span class="baustein-count">9 Bausteine</span></td>
+                        <td><span class="date-info">Oct 10, 2024</span></td>
+                        <td><span class="date-info">Oct 10, 2024</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-download">⬇️ Download</button>
+                                <button class="btn-icon" title="Edit">✏️</button>
+                                <button class="btn-icon" title="Duplicate">📋</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="presentation-title">Manufacturing & Robotics Capabilities</div>
+                            <div class="presentation-desc">For advanced manufacturing and robotics companies</div>
+                        </td>
+                        <td><span class="status-badge status-completed">✓ Completed</span></td>
+                        <td><span class="baustein-count">6 Bausteine</span></td>
+                        <td><span class="date-info">Oct 8, 2024</span></td>
+                        <td><span class="date-info">Oct 8, 2024</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-download">⬇️ Download</button>
+                                <button class="btn-icon" title="Edit">✏️</button>
+                                <button class="btn-icon" title="Duplicate">📋</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="presentation-title">Talent Acquisition Strategy - Tech Sector</div>
+                            <div class="presentation-desc">Focus on hiring strategies and talent availability</div>
+                        </td>
+                        <td><span class="status-badge status-completed">✓ Completed</span></td>
+                        <td><span class="baustein-count">4 Bausteine</span></td>
+                        <td><span class="date-info">Oct 5, 2024</span></td>
+                        <td><span class="date-info">Oct 6, 2024</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-download">⬇️ Download</button>
+                                <button class="btn-icon" title="Edit">✏️</button>
+                                <button class="btn-icon" title="Duplicate">📋</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="presentation-title">Cleantech & Sustainability Ecosystem</div>
+                            <div class="presentation-desc">For renewable energy and sustainability-focused companies</div>
+                        </td>
+                        <td><span class="status-badge status-completed">✓ Completed</span></td>
+                        <td><span class="baustein-count">5 Bausteine</span></td>
+                        <td><span class="date-info">Oct 3, 2024</span></td>
+                        <td><span class="date-info">Oct 3, 2024</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-download">⬇️ Download</button>
+                                <button class="btn-icon" title="Edit">✏️</button>
+                                <button class="btn-icon" title="Duplicate">📋</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="presentation-title">Draft: Foodtech Innovation Hub</div>
+                            <div class="presentation-desc">Started but not yet completed</div>
+                        </td>
+                        <td><span class="status-badge status-draft">📝 Draft</span></td>
+                        <td><span class="baustein-count">3 Bausteine</span></td>
+                        <td><span class="date-info">Sep 28, 2024</span></td>
+                        <td><span class="date-info">Sep 28, 2024</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-icon" title="Continue Editing">✏️</button>
+                                <button class="btn-icon" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

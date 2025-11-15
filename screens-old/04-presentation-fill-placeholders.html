@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZA Document Generator - Fill Placeholders</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #0066cc;
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        .wizard-steps {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .wizard-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .step-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .wizard-step.active .step-number {
+            background: #0066cc;
+            color: white;
+        }
+        .wizard-step.completed .step-number {
+            background: #4caf50;
+            color: white;
+        }
+        .step-label {
+            font-size: 14px;
+            color: #999;
+        }
+        .wizard-step.active .step-label {
+            color: #0066cc;
+            font-weight: 600;
+        }
+        .wizard-step.completed .step-label {
+            color: #4caf50;
+        }
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .section-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+        .baustein-group {
+            margin-bottom: 40px;
+        }
+        .baustein-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        .baustein-icon {
+            font-size: 24px;
+        }
+        .baustein-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .baustein-meta {
+            font-size: 12px;
+            color: #999;
+            margin-left: auto;
+        }
+        .form-group {
+            margin-bottom: 24px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-family: 'Courier New', monospace;
+        }
+        .form-help {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+        }
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .ai-placeholder {
+            background: #f3e5f5;
+            border: 1px solid #ce93d8;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .ai-badge {
+            font-size: 11px;
+            padding: 4px 8px;
+            background: #7b1fa2;
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .ai-label {
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+        .ai-description {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #0066cc;
+            padding: 14px 18px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .summary-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .summary-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .summary-items {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #666;
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            padding-top: 20px;
+        }
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧩 GZA Document Generator</h1>
+        <p>Fill Placeholders - Provide Manual Inputs</p>
+    </div>
+
+    <div class="container">
+        <div class="wizard-steps">
+            <div class="wizard-step completed">
+                <div class="step-number">1</div>
+                <div class="step-label">Presentation Info</div>
+            </div>
+            <div class="wizard-step completed">
+                <div class="step-number">2</div>
+                <div class="step-label">Select Bausteine</div>
+            </div>
+            <div class="wizard-step active">
+                <div class="step-number">3</div>
+                <div class="step-label">Fill Placeholders</div>
+            </div>
+            <div class="wizard-step">
+                <div class="step-number">4</div>
+                <div class="step-label">Generate</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">✏️ Manual Placeholders</div>
+            <div class="section-subtitle">Fill in the required information. AI placeholders will be generated automatically.</div>
+
+            <div class="info-box">
+                <strong>ℹ️ About Placeholders:</strong><br>
+                Only <strong>manual placeholders</strong> require your input. All <strong>AI-generated placeholders</strong> will be filled automatically using ChatGPT Deep Research when you generate the presentation.
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-title">📊 Placeholder Summary</div>
+                <div class="summary-items">
+                    • <strong>Total placeholders:</strong> 62 across 6 Bausteine<br>
+                    • <strong>Manual inputs required:</strong> 8<br>
+                    • <strong>AI-generated:</strong> 54 (automatic)
+                </div>
+            </div>
+
+            <!-- Baustein Group 1 -->
+            <div class="baustein-group">
+                <div class="baustein-header">
+                    <div class="baustein-icon">📊</div>
+                    <div>
+                        <div class="baustein-title">Economic Overview</div>
+                    </div>
+                    <div class="baustein-meta">2 manual placeholders</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">{{year}}</label>
+                    <div class="form-help">Specify the year for economic data and statistics</div>
+                    <input type="text" class="form-input" value="2024" placeholder="e.g., 2024">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">{{comparison_countries}}</label>
+                    <div class="form-help">List countries to compare Switzerland's economy with</div>
+                    <input type="text" class="form-input" value="Germany, UK, Singapore, USA" placeholder="e.g., Germany, UK, USA">
+                </div>
+
+                <div class="ai-placeholder">
+                    <div class="ai-header">
+                        <span class="ai-badge">AI GENERATED</span>
+                        <span class="ai-label">{{gdp_growth}}</span>
+                    </div>
+                    <div class="ai-description">
+                        Will be automatically generated: Switzerland's GDP growth rate for the specified year
+                    </div>
+                </div>
+
+                <div class="ai-placeholder">
+                    <div class="ai-header">
+                        <span class="ai-badge">AI GENERATED</span>
+                        <span class="ai-label">{{innovation_ranking}}</span>
+                    </div>
+                    <div class="ai-description">
+                        Will be automatically generated: Switzerland's global innovation index ranking
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baustein Group 2 -->
+            <div class="baustein-group">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🚀</div>
+                    <div>
+                        <div class="baustein-title">AI & Data Science Hub</div>
+                    </div>
+                    <div class="baustein-meta">3 manual placeholders</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">{{company_name}}</label>
+                    <div class="form-help">Name of the company this presentation is for (if applicable)</div>
+                    <input type="text" class="form-input" value="OpenAI Research Labs" placeholder="e.g., Acme AI Corp">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">{{specific_ai_interest}}</label>
+                    <div class="form-help">Specific AI field or technology area of interest</div>
+                    <input type="text" class="form-input" value="Large Language Models, Computer Vision" placeholder="e.g., NLP, Computer Vision">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">{{team_size}}</label>
+                    <div class="form-help">Expected team size for the GZA location</div>
+                    <input type="text" class="form-input" value="25-35 researchers and engineers" placeholder="e.g., 10-15 people">
+                </div>
+
+                <div class="ai-placeholder">
+                    <div class="ai-header">
+                        <span class="ai-badge">AI GENERATED</span>
+                        <span class="ai-label">{{eth_ai_labs}}</span>
+                    </div>
+                    <div class="ai-description">
+                        Will be automatically generated: Overview of ETH Zurich AI research labs relevant to {{specific_ai_interest}}
+                    </div>
+                </div>
+
+                <div class="ai-placeholder">
+                    <div class="ai-header">
+                        <span class="ai-badge">AI GENERATED</span>
+                        <span class="ai-label">{{ai_talent_pool}}</span>
+                    </div>
+                    <div class="ai-description">
+                        Will be automatically generated: AI talent availability in Greater Zurich Area
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baustein Group 3 -->
+            <div class="baustein-group">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🎓</div>
+                    <div>
+                        <div class="baustein-title">Talent & Universities</div>
+                    </div>
+                    <div class="baustein-meta">1 manual placeholder</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">{{required_skills}}</label>
+                    <div class="form-help">Key skills and expertise you're looking for in local talent</div>
+                    <textarea class="form-textarea" placeholder="e.g., Machine Learning, Python, Data Engineering">Machine Learning, Deep Learning, Python, PyTorch/TensorFlow, Research Experience, PhD preferred</textarea>
+                </div>
+
+                <div class="ai-placeholder">
+                    <div class="ai-header">
+                        <span class="ai-badge">AI GENERATED</span>
+                        <span class="ai-label">{{university_partnerships}}</span>
+                    </div>
+                    <div class="ai-description">
+                        Will be automatically generated: Collaboration opportunities with ETH Zurich and other universities for {{required_skills}}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baustein Group 4 -->
+            <div class="baustein-group">
+                <div class="baustein-header">
+                    <div class="baustein-icon">🏢</div>
+                    <div>
+                        <div class="baustein-title">Company Incorporation Guide</div>
+                    </div>
+                    <div class="baustein-meta">2 manual placeholders</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">{{entity_type}}</label>
+                    <div class="form-help">Preferred legal entity type</div>
+                    <input type="text" class="form-input" value="AG (Aktiengesellschaft)" placeholder="e.g., AG, GmbH, Branch Office">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">{{expected_timeline}}</label>
+                    <div class="form-help">When do you plan to establish operations?</div>
+                    <input type="text" class="form-input" value="Q2 2025" placeholder="e.g., Q3 2024, Next 6 months">
+                </div>
+
+                <div class="ai-placeholder">
+                    <div class="ai-header">
+                        <span class="ai-badge">AI GENERATED</span>
+                        <span class="ai-label">{{incorporation_steps}}</span>
+                    </div>
+                    <div class="ai-description">
+                        Will be automatically generated: Step-by-step process for {{entity_type}} incorporation
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-secondary">← Back</button>
+            <button class="btn btn-primary">Generate Presentation →</button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+erDiagram
+    BUILDING_BLOCK ||--o{ PLACEHOLDER : contains
+    BUILDING_BLOCK ||--o{ REFERENCE_FILE : "has reference"
+    PRESENTATION ||--o{ BUILDING_BLOCK : "uses multiple"
+    PRESENTATION ||--o{ CONTEXT_DOCUMENT : "has context"
+    PRESENTATION ||--o{ MANUAL_INPUT : "receives manual"
+    PRESENTATION ||--o| GENERATED_FILE : generates
+
+    BUILDING_BLOCK {
+        string id PK
+        string title
+        string category
+        string description
+        file pptx_file
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PLACEHOLDER {
+        string id PK
+        string name
+        string type "manual or ai"
+        string prompt "optional, for AI type"
+        string building_block_id FK
+    }
+
+    REFERENCE_FILE {
+        string id PK
+        string filename
+        string file_path
+        string building_block_id FK
+    }
+
+    PRESENTATION {
+        string id PK
+        string title
+        string description
+        string target_audience
+        json selected_building_blocks "array of IDs"
+        json manual_placeholder_inputs "key-value pairs"
+        string status "draft, generating, completed"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CONTEXT_DOCUMENT {
+        string id PK
+        string filename
+        string file_path
+        string presentation_id FK
+    }
+
+    GENERATED_FILE {
+        string id PK
+        string filename
+        string file_path
+        timestamp generated_at
+        string presentation_id FK
+    }
+
+    MANUAL_INPUT {
+        string id PK
+        string placeholder_name
+        string value
+        string presentation_id FK
+    }

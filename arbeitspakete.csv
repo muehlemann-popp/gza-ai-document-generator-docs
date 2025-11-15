@@ -1,0 +1,15 @@
+Bereich,ID,Arbeitspaket,Beschreibung,Priorität
+Infrastruktur & Setup,INFRA-001,Django Projekt-Setup,"Django Projekt aufsetzen, PostgreSQL Datenbank, django-storages für S3/Cloud Storage, python-pptx, OpenAI API Integration",Hoch
+Infrastruktur & Setup,INFRA-002,Vector Database Integration,"ChromaDB oder Pinecone für semantische Suche in Referenzdokumenten integrieren",Hoch
+Django Models & Admin,MODELS-001,Baustein Model & Admin,"Baustein Model (title, description, category, pptx_file, reference_files), Django Admin mit custom FileField, Inline für Placeholders",Hoch
+Django Models & Admin,MODELS-002,Placeholder Model & Detection,"Placeholder Model (baustein FK, name, type, ai_prompt), Admin Action für auto-detection nach PPTX-Upload, JSONField für detected placeholders",Hoch
+Django Models & Admin,MODELS-003,Presentation Model & Admin,"Presentation Model (title, description, target_audience, bausteine M2M, status, generated_file), Django Admin mit custom Actions",Hoch
+Django Models & Admin,MODELS-004,ManualPlaceholderInput Model,"Model für manuelle Placeholder-Werte (presentation FK, placeholder FK, value), Inline im Presentation Admin",Hoch
+Core Logic - Baustein,LOGIC-BAUST-001,PPTX Upload & Placeholder Detection,"python-pptx Integration, Funktion zum Scannen von {{placeholder}} in Slides, Post-Save Signal für automatische Detection",Hoch
+Core Logic - Baustein,LOGIC-BAUST-002,Reference Documents Indexing,"Upload von PDF/Word/TXT, Text-Extraktion (PyPDF2, docx), Embedding und Indexierung in Vector DB",Mittel
+Core Logic - Presentation,LOGIC-PRES-001,AI Content Generation Service,"Service-Klasse für OpenAI API Calls, Vector Search für relevante Dokumente, Prompt Engineering mit Target Audience Context",Hoch
+Core Logic - Presentation,LOGIC-PRES-002,PPTX Generation Pipeline,"Celery/Django-Q Task für async Generierung, Slides aus Bausteinen mergen, Placeholders mit AI/Manual Content ersetzen, Status Updates",Hoch
+Django Admin Customization,ADMIN-001,Custom Admin Actions & UI,"Generate Presentation Admin Action, Download PPTX Button, Status-Badges (colored icons), Custom Form für Baustein-Auswahl mit Checkboxes",Hoch
+Django Admin Customization,ADMIN-002,Admin List Views & Filters,"Custom list_display mit Slide/Placeholder Count, ListFilter für Category/Status, Search fields, Readonly fields für generated content",Mittel
+Testing & Deployment,TEST-001,Testing & Background Jobs,"Unit Tests für PPTX Detection/Generation, Django-Q oder Celery Setup für Background Tasks, pytest Setup",Mittel
+Deployment,DEPLOY-001,Production Deployment,"Railway/Render/AWS Setup, Environment Variables, S3 für Media Files, PostgreSQL Cloud DB, Monitoring (Sentry)",Hoch

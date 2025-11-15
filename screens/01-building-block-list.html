@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZA Document Generator - Building-blocks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #417690;
+            color: white;
+            padding: 0;
+            border-bottom: 3px solid #2e5369;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+        .site-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .nav {
+            display: flex;
+            gap: 0;
+            margin: 0;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.1);
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+        .nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .nav a.active {
+            background: rgba(255,255,255,0.25);
+            font-weight: 600;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: calc(100vh - 160px);
+        }
+        .footer {
+            background: #f9f9f9;
+            border-top: 1px solid #ddd;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: normal;
+            color: #333;
+        }
+        .actions {
+            margin-bottom: 20px;
+        }
+        .btn {
+            background: #417690;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #205067;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #f2f2f2;
+            text-align: left;
+            padding: 10px;
+            font-weight: 600;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+        .action-links {
+            display: flex;
+            gap: 10px;
+        }
+        .action-links a {
+            color: #417690;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .action-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="site-title">GZA Document Generator</div>
+            <nav class="nav">
+                <a href="01-building-block-list.html" class="active">Building-blocks</a>
+                <a href="05-presentation-list.html">Presentations</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Building-blocks</h1>
+
+        <div class="actions">
+            <a href="02-building-block-create.html" class="btn">Add Building-block</a>
+        </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Slides</th>
+                <th>Placeholders</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Macroeconomic Indicators</td>
+                <td>GDP, growth rate, unemployment, inflation</td>
+                <td>2</td>
+                <td>6</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Global Competitiveness Rankings</td>
+                <td>WEF, IMD rankings and positioning</td>
+                <td>2</td>
+                <td>4</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Innovation Landscape</td>
+                <td>R&D intensity, patent filings, startup density</td>
+                <td>3</td>
+                <td>8</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Key Clusters & Ecosystems</td>
+                <td>AI, Life Sciences, Robotics, Finance clusters</td>
+                <td>3</td>
+                <td>10</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Central European Location</td>
+                <td>Geographic position and reach to major EU cities</td>
+                <td>2</td>
+                <td>5</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Transport Infrastructure</td>
+                <td>Zurich airport, rail, road, logistics hubs</td>
+                <td>2</td>
+                <td>6</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Digital Infrastructure</td>
+                <td>Broadband, 5G, data centers</td>
+                <td>2</td>
+                <td>4</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Legal Entity Types</td>
+                <td>AG, GmbH, branch office, representative office</td>
+                <td>3</td>
+                <td>7</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Incorporation Steps & Timeline</td>
+                <td>How long it takes, required documents</td>
+                <td>3</td>
+                <td>8</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Corporate Income Tax Rates</td>
+                <td>Federal, cantonal, municipal tax rates</td>
+                <td>2</td>
+                <td>6</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Tax Incentives & Credits</td>
+                <td>R&D, innovation support</td>
+                <td>2</td>
+                <td>5</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Labor Laws Overview</td>
+                <td>Contracts, termination, probation</td>
+                <td>2</td>
+                <td>6</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Hiring Costs</td>
+                <td>Average salaries, benefits, social security</td>
+                <td>2</td>
+                <td>5</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Work Permits & Visas</td>
+                <td>EU/EFTA vs. non-EU nationals</td>
+                <td>2</td>
+                <td>7</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Universities of Excellence</td>
+                <td>ETH Zurich, University of Zurich, EPFL</td>
+                <td>3</td>
+                <td>8</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>STEM Talent Pipeline</td>
+                <td>Graduates per year, global ranking comparisons</td>
+                <td>2</td>
+                <td>6</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>AI & Data Science</td>
+                <td>Research centers, ETH labs, startups, corporate R&D</td>
+                <td>4</td>
+                <td>12</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Robotics & Advanced Manufacturing</td>
+                <td>Automation hubs, testbeds, pilot factories</td>
+                <td>3</td>
+                <td>9</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Life Sciences & MedTech</td>
+                <td>Basel pharma, Zurich hospitals, clinical trials</td>
+                <td>4</td>
+                <td>11</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Fintech & Blockchain</td>
+                <td>Crypto Valley Zug, banking innovation, sandbox</td>
+                <td>3</td>
+                <td>8</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Foodtech & Agritech</td>
+                <td>Alternative proteins, sustainable food, supply chain</td>
+                <td>3</td>
+                <td>7</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Cleantech & Sustainability</td>
+                <td>Energy innovation, green building, circular economy</td>
+                <td>3</td>
+                <td>8</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Global Livability Rankings</td>
+                <td>Mercer, Monocle rankings</td>
+                <td>2</td>
+                <td>4</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Safety & Healthcare System</td>
+                <td>Rankings, universal coverage</td>
+                <td>2</td>
+                <td>5</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>International Schools & Expat Support</td>
+                <td>Education options for families</td>
+                <td>2</td>
+                <td>6</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Multinational Companies in GZA</td>
+                <td>Google, Microsoft, ABB, Roche examples</td>
+                <td>3</td>
+                <td>10</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Startup Success Stories</td>
+                <td>Scale-ups, unicorns, spinoffs</td>
+                <td>3</td>
+                <td>12</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>GZA Services & Support</td>
+                <td>Advisory, matchmaking, soft-landing support</td>
+                <td>2</td>
+                <td>5</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>Expansion Roadmap</td>
+                <td>From first contact to scaling</td>
+                <td>2</td>
+                <td>6</td>
+                <td>
+                    <div class="action-links">
+                        <a href="#">View</a>
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div class="footer">
+        GZA Document Generator MVP - © 2024
+    </div>
+</body>
+</html>
